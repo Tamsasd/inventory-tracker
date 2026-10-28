@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "darkMode": true,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "users",
+        "schemaName": "public",
+        "x": 692.7542576092503,
+        "y": 138.0645161290322
+      },
+      {
+        "name": "categories",
+        "schemaName": "public",
+        "x": 712.8323826092503,
+        "y": 290
+      },
+      {
+        "name": "items",
+        "schemaName": "public",
+        "x": 432.99658203125,
+        "y": 226
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": []
+  },
+  "views": {}
+}

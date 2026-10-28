@@ -1,0 +1,19 @@
+Table "users" {
+  "id" integer [pk]
+  "username" string [unique, not null]
+  "password" string [not null]
+}
+
+Table "categories" {
+  "id" integer [pk]
+  "name" string [unique, not null]
+  "description" string
+}
+
+Table "items" {
+  "id" integer [pk]
+  "name" string [unique, not null]
+  "quantity" integer [default: 0, not null]
+  "minTreshold" integer [default: 1, not null]
+  "categoryId" integer [ref: > categories.id, not null]
+}
