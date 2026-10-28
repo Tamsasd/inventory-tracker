@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  username String @unique
+  password String
+}
+
+model Category {
+  id Int @id @default(autoincrement())
+  name String
+  description String?
+
+  items Item[]
+}
+
+model Item {
+  id Int @id @default(autoincrement())
+  name String
+  quantity Int @default(0)
+  minThreshold Int @default(1)
+  categoryId Int
+
+  category Category @relation(fields: [categoryId], references: [id])
+}
