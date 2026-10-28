@@ -7,13 +7,13 @@ services:
       POSTGRES_PASSWORD: password
       POSTGRES_DB: inventory_tracker
     ports:
-      - "5440:5432"
+      - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d inventory_tracker"]
-      interval: 5s
-      timeout: 5s
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d inventory_tracker"]
+      interval: 3s
+      timeout: 3s
       retries: 5
 
   app:
@@ -21,14 +21,15 @@ services:
     container_name: nextjs_app
     restart: always
     ports:
-      - "3001:3000"
+      - "3000:3000"
     environment:
       DATABASE_URL: "postgresql://postgres:password@postgres:5432/inventory_tracker?schema=public"
       JWT_SECRET: "asdasd"
+      WATCHPACK_POLLING: "true"
     depends_on:
       postgres:
         condition: service_healthy
-    command: sh -c "npx prisma generate && npx prisma migrate deploy && npx prisma db seed && npm run dev"
+    command: sh -c "sleep 2 && npx prisma migrate deploy && npx tsx prisma/seed.ts && npm run dev"
     volumes:
       - .:/app
       - /app/node_modules
