@@ -9,6 +9,8 @@ const adapter = new PrismaPg(pool)
 const prisma = new PrismaClient({ adapter })
 
 async function main() {
+  const count = await prisma.category.count(); if (count > 0) return
+
   await prisma.user.upsert({
     where: { username: 'admin' },
     update: {},

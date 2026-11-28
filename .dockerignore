@@ -4,3 +4,7 @@ docker-compose.yml
 .env
 .dbdiagram
 .dbml
+node_modules
+.next
+pgdata
+postgres-data
