@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Navbar } from "@/src/components/Navbar";
 
 export const metadata: Metadata = {
   title: "Inventory Tracker",
@@ -11,8 +12,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="hu" suppressHydrationWarning>
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
-        {children}
+      <body className="min-h-screen flex flex-col" suppressHydrationWarning>
+        <Navbar />
+        <div className="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+          {children}
+        </div>
       </body>
     </html>
   );
