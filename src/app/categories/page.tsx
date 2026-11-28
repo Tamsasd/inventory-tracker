@@ -1,8 +1,11 @@
 import { getCategories } from "@/src/actions/categories/queries";
 import { CategoryManager } from "@/src/components/categories/CategoryManager";
+import { DatabaseError } from "@/src/components/DatabaseError";
 
 export default async function CategoriesPage() {
   const res = await getCategories();
+
+  if (!res.success || !res.data) return <DatabaseError />;
 
   if (!res.success || !res.data) {
     return (

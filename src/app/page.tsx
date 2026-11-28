@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCategories } from "@/src/actions/categories/queries";
 import { getItems, getLowStockItems } from "@/src/actions/items/queries";
+import { DatabaseError } from "../components/DatabaseError";
 
 export default async function DashboardPage() {
   const [categoriesRes, itemsRes, lowStockRes] = await Promise.all([
@@ -12,6 +13,9 @@ export default async function DashboardPage() {
   const categories = categoriesRes.data ?? [];
   const items = itemsRes.data ?? [];
   const lowStockItems = lowStockRes.data ?? [];
+
+  if (!categoriesRes.success || !itemsRes.success || !lowStockRes.success)
+    return <DatabaseError />;
 
   return (
     <main className="space-y-8">
