@@ -15,6 +15,7 @@ export async function createCategoryCommand(formData: FormData) {
     })
 
     revalidatePath('/categories')
+    revalidatePath('/')
     return { success: true }
   } catch (error) {
     console.error("Hiba kategória létrehozásakor:", error)
@@ -29,6 +30,7 @@ export async function deleteCategoryCommand(id: number) {
     })
 
     revalidatePath('/categories')
+    revalidatePath('/')
     return { success: true }
   } catch (error) {
     console.error("Hiba kategória törlésekor:", error)
@@ -44,6 +46,7 @@ export async function updateCategoryDescriptionCommand(id: number, description: 
     })
 
     revalidatePath('/categories')
+    revalidatePath('/')
     return { success: true }
   } catch (error) {
     console.error("Hiba leírás frissítésekor:", error)
@@ -59,6 +62,7 @@ export async function updateCategoryNameCommand(id: number, name: string | undef
     })
 
     revalidatePath('/categories')
+    revalidatePath('/')
     return { success: true }
   } catch (error) {
     console.error("Hiba a név frissítésekor:", error)

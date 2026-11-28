@@ -19,6 +19,7 @@ export async function createItemCommand(formData: FormData) {
     })
 
     revalidatePath('/items')
+    revalidatePath('/')
     return { success: true }
   } catch (error) {
     console.error("Hiba cikk létrehozásakor:", error)
@@ -34,6 +35,7 @@ export async function updateItemQuantityCommand(id: number, quantity: number) {
     })
 
     revalidatePath('/items')
+    revalidatePath('/')
     return { success: true }
   } catch (error) {
     console.error("Hiba mennyiség frissítésekor:", error)
@@ -49,6 +51,7 @@ export async function updateItemMinThresholdCommand(id: number, minThreshold: nu
     })
 
     revalidatePath('/items')
+    revalidatePath('/')
     return { success: true }
   } catch (error) {
     console.error("Hiba minimum határ frissítésekor:", error)
@@ -64,6 +67,7 @@ export async function updateItemNameCommand(id: number, name: string) {
     })
 
     revalidatePath('/items')
+    revalidatePath('/')
     return { success: true }
   } catch (error) {
     console.error("Hiba a cikk nevének frissítésekor:", error)
@@ -79,6 +83,7 @@ export async function updateItemCategoryCommand(id: number, categoryId: number) 
     })
 
     revalidatePath('/items')
+    revalidatePath('/')
     return { success: true }
   } catch (error) {
     console.error("Hiba a cikk kategóriájának frissítésekor:", error)
@@ -93,6 +98,7 @@ export async function deleteItemCommand(id: number) {
     })
 
     revalidatePath('/items')
+    revalidatePath('/')
     return { success: true }
   } catch (error) {
     console.error("Hiba cikk törlésekor:", error)
