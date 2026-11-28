@@ -29,28 +29,33 @@ export function CategoryManager({
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const [feedback, setFeedback] = useState<{
+    message: string;
+    type: "error" | "success";
+  } | null>(null);
+
   const openCreateModal = () => {
     setEditingCategory(null);
-    setError(null);
+    setFeedback(null);
     setIsModalOpen(true);
   };
 
   const openEditModal = (category: CategoryWithItems) => {
     setEditingCategory(category);
-    setError(null);
+    setFeedback(null);
     setIsModalOpen(true);
   };
 
   const handleSubmit = async (formData: FormData) => {
     setIsSubmitting(true);
-    setError(null);
+    setFeedback(null);
 
     if (editingCategory) {
       const newName = (formData.get("name") as string).trim();
       const newDescription = (formData.get("description") as string).trim();
 
       if (!newName) {
-        setError("A név megadása kötelező!");
+        setFeedback({ message: "A név megadása kötelező!", type: "error" });
         setIsSubmitting(false);
         return;
       }
@@ -61,7 +66,7 @@ export function CategoryManager({
           newName,
         );
         if (!res.success) {
-          setError(res.error ?? "Hiba a név módosításakor.");
+          setFeedback({ message: "Hiba a név módosításakor.", type: "error" });
           setIsSubmitting(false);
           return;
         }
@@ -73,18 +78,25 @@ export function CategoryManager({
           newDescription || undefined,
         );
         if (!res.success) {
-          setError(res.error ?? "Hiba a leírás módosításakor.");
+          setFeedback({
+            message: "Hiba a leírás módosításakor.",
+            type: "error",
+          });
           setIsSubmitting(false);
           return;
         }
       }
+
+      setFeedback({ message: "kategória frissítve", type: "success" });
     } else {
       const res = await createCategoryCommand(formData);
       if (!res.success) {
-        setError(res.error ?? "Hiba a létrehozáskor.");
+        setFeedback({ message: "Hiba a létrehozáskor.", type: "error" });
         setIsSubmitting(false);
         return;
       }
+
+      setFeedback({ message: "kategória létrehozva", type: "success" });
     }
 
     setIsSubmitting(false);
@@ -100,15 +112,17 @@ export function CategoryManager({
           ? `A(z) "${category.name}" nem törölhető, mert ${category.items.length} cikk tartozik hozzá.`
           : (res.error ?? "Nem sikerült törölni a kategóriát."),
       );
+    } else {
+      setFeedback({ message: "kategória törölve", type: "success" });
     }
   };
 
   return (
     <div className="space-y-5">
       <FeedbackBadge
-        message={error}
-        type="error"
-        onClear={() => setError(null)}
+        message={feedback?.message ?? null}
+        type={feedback?.type ?? "error"}
+        onClear={() => setFeedback(null)}
       />
 
       <div className="flex items-end justify-between select-none">

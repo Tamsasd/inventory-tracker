@@ -15,27 +15,28 @@ export function FeedbackBadge({
   onClear,
   duration = 2500,
 }: FeedbackBadgeProps) {
-  const [displayedMessage, setDisplayedMessage] = useState<string | null>(
-    message,
-  );
+  const [displayed, setDisplayed] = useState<{
+    message: string | null;
+    type: "error" | "success";
+  }>({ message, type });
 
   useEffect(() => {
     if (!message) return;
 
-    setDisplayedMessage(message);
+    setDisplayed({ message, type });
     const timer = setTimeout(onClear, duration);
     return () => clearTimeout(timer);
-  }, [message, duration, onClear]);
+  }, [message, type, duration, onClear]);
 
   const isVisible = Boolean(message);
 
   return (
     <div
       className={`fixed top-19.25 left-1/2 -translate-x-1/2 z-100 rounded-sm px-3.75 pt-1 pb-1.25 text-black text-sm shadow-panel transition-opacity duration-500 pointer-events-none select-none ${
-        type === "error" ? "bg-err" : "bg-ok"
+        displayed.type === "error" ? "bg-err" : "bg-ok"
       } ${isVisible ? "opacity-100" : "opacity-0"}`}
     >
-      {displayedMessage}
+      {displayed.message}
     </div>
   );
 }

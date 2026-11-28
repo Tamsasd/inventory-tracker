@@ -5,6 +5,7 @@ import prisma from "@/src/lib/prisma"
 export async function getItems() {
   try {
     const items = await prisma.item.findMany({
+      orderBy: { name: 'asc' },
       include: {
         category: true,
       },
