@@ -26,7 +26,6 @@ export function CategoryManager({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCategory, setEditingCategory] =
     useState<CategoryWithItems | null>(null);
-  const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [feedback, setFeedback] = useState<{
@@ -104,14 +103,16 @@ export function CategoryManager({
   };
 
   const handleDelete = async (category: CategoryWithItems) => {
-    setError(null);
+    setFeedback(null);
     const res = await deleteCategoryCommand(category.id);
     if (!res.success) {
-      setError(
-        category.items.length > 0
-          ? `A(z) "${category.name}" nem törölhető, mert ${category.items.length} cikk tartozik hozzá.`
-          : (res.error ?? "Nem sikerült törölni a kategóriát."),
-      );
+      setFeedback({
+        message:
+          category.items.length > 0
+            ? `A(z) "${category.name}" nem törölhető, mert ${category.items.length} cikk tartozik hozzá.`
+            : (res.error ?? "Nem sikerült törölni a kategóriát."),
+        type: "error",
+      });
     } else {
       setFeedback({ message: "kategória törölve", type: "success" });
     }
