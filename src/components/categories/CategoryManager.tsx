@@ -65,7 +65,10 @@ export function CategoryManager({
           newName,
         );
         if (!res.success) {
-          setFeedback({ message: "Hiba a név módosításakor.", type: "error" });
+          setFeedback({
+            message: res.error ?? "Hiba a név módosításakor.",
+            type: "error",
+          });
           setIsSubmitting(false);
           return;
         }
@@ -78,7 +81,7 @@ export function CategoryManager({
         );
         if (!res.success) {
           setFeedback({
-            message: "Hiba a leírás módosításakor.",
+            message: res.error ?? "Hiba a leírás módosításakor.",
             type: "error",
           });
           setIsSubmitting(false);
@@ -90,7 +93,10 @@ export function CategoryManager({
     } else {
       const res = await createCategoryCommand(formData);
       if (!res.success) {
-        setFeedback({ message: "Hiba a létrehozáskor.", type: "error" });
+        setFeedback({
+          message: res.error ?? "Hiba a létrehozáskor.",
+          type: "error",
+        });
         setIsSubmitting(false);
         return;
       }

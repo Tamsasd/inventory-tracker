@@ -18,6 +18,9 @@ export async function createCategoryCommand(formData: FormData) {
     revalidatePath('/')
     return { success: true }
   } catch (error) {
+    if ((error as { code?: string })?.code === 'P2002') {
+      return { success: false, error: 'Ilyen nevű kategória már létezik!' }
+    }
     console.error("Hiba kategória létrehozásakor:", error)
     return { success: false, error: "Nem sikerült létrehozni a kategóriát." }
   }
@@ -65,6 +68,9 @@ export async function updateCategoryNameCommand(id: number, name: string | undef
     revalidatePath('/')
     return { success: true }
   } catch (error) {
+    if ((error as { code?: string })?.code === 'P2002') {
+      return { success: false, error: 'Ilyen nevű kategória már létezik!' }
+    }
     console.error("Hiba a név frissítésekor:", error)
     return { success: false, error: "Nem sikerült módosítani a nevet." }
   }

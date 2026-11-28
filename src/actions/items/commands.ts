@@ -22,6 +22,9 @@ export async function createItemCommand(formData: FormData) {
     revalidatePath('/')
     return { success: true }
   } catch (error) {
+    if ((error as { code?: string })?.code === 'P2002') {
+      return { success: false, error: 'Ilyen nevű cikk már létezik!' }
+    }
     console.error("Hiba cikk létrehozásakor:", error)
     return { success: false, error: "Nem sikerült létrehozni a cikket." }
   }
@@ -70,6 +73,9 @@ export async function updateItemNameCommand(id: number, name: string) {
     revalidatePath('/')
     return { success: true }
   } catch (error) {
+    if ((error as { code?: string })?.code === 'P2002') {
+      return { success: false, error: 'Ilyen nevű cikk már létezik!' }
+    }
     console.error("Hiba a cikk nevének frissítésekor:", error)
     return { success: false, error: "Nem sikerült módosítani a cikk nevét." }
   }
