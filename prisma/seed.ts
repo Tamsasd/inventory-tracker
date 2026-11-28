@@ -62,7 +62,7 @@ async function main() {
         name: 'Mustár',
         quantity: 2,
         minThreshold: 1,
-        categoryId: category2.id,
+        categoryId: category1.id,
       },
     ],
   })

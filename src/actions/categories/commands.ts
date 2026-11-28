@@ -50,3 +50,18 @@ export async function updateCategoryDescriptionCommand(id: number, description: 
     return { success: false, error: "Nem sikerült módosítani a leírást." }
   }
 }
+
+export async function updateCategoryNameCommand(id: number, name: string | undefined) {
+  try {
+    await prisma.category.update({
+      where: { id },
+      data: { name },
+    })
+
+    revalidatePath('/categories')
+    return { success: true }
+  } catch (error) {
+    console.error("Hiba a név frissítésekor:", error)
+    return { success: false, error: "Nem sikerült módosítani a nevet." }
+  }
+}
